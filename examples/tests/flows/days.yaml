@@ -1,0 +1,443 @@
+id: days
+label: Days
+nodes:
+- id: days-about
+  type: comment
+  x: 0
+  y: -90
+  config:
+    name: Days
+    text: 'Workdays, weekends and public holidays: of a country, a region, in its language.'
+  wires: []
+- id: days-report
+  type: link-out
+  x: 1380
+  y: -90
+  config:
+    name: to the summary
+    channel: sun-calendar-tests-results
+  wires: []
+- id: days-a-tuesday-is-a-workday-check
+  type: function
+  x: 920
+  y: 0
+  config:
+    name: 'check: A Tuesday is a workday'
+    code:
+      $file: days/days-a-tuesday-is-a-workday-check.py
+  wires:
+  - - days-a-tuesday-is-a-workday-light
+    - days-report
+- id: days-a-tuesday-is-a-workday-light
+  type: ui-light
+  x: 1150
+  y: 0
+  config:
+    name: A Tuesday is a workday
+    group: Tests
+    label: Days · A Tuesday is a workday
+    property: ok
+  wires: []
+- id: days-a-tuesday-is-a-workday-port1
+  type: function
+  x: 690
+  y: -30
+  config:
+    name: output 1
+    code:
+      $file: days/days-a-tuesday-is-a-workday-port1.py
+  wires:
+  - - days-a-tuesday-is-a-workday-check
+- id: days-a-tuesday-is-a-workday-port2
+  type: function
+  x: 690
+  y: 30
+  config:
+    name: output 2
+    code:
+      $file: days/days-a-tuesday-is-a-workday-port2.py
+  wires:
+  - - days-a-tuesday-is-a-workday-check
+- id: days-a-tuesday-is-a-workday-node
+  type: day-kind
+  x: 460
+  y: 0
+  config:
+    name: A Tuesday is a workday
+  wires:
+  - - days-a-tuesday-is-a-workday-port1
+  - - days-a-tuesday-is-a-workday-port2
+- id: days-a-tuesday-is-a-workday-msgs
+  type: function
+  x: 230
+  y: 0
+  config:
+    name: messages
+    code:
+      $file: days/days-a-tuesday-is-a-workday-msgs.py
+  wires:
+  - - days-a-tuesday-is-a-workday-node
+- id: days-a-tuesday-is-a-workday-in
+  type: inject
+  x: 0
+  y: 0
+  config:
+    name: A Tuesday is a workday
+    once: true
+    payload: '"go"'
+  wires:
+  - - days-a-tuesday-is-a-workday-msgs
+- id: days-a-saturday-is-not-check
+  type: function
+  x: 920
+  y: 160
+  config:
+    name: 'check: A Saturday is not'
+    code:
+      $file: days/days-a-saturday-is-not-check.py
+  wires:
+  - - days-a-saturday-is-not-light
+    - days-report
+- id: days-a-saturday-is-not-light
+  type: ui-light
+  x: 1150
+  y: 160
+  config:
+    name: A Saturday is not
+    group: Tests
+    label: Days · A Saturday is not
+    property: ok
+  wires: []
+- id: days-a-saturday-is-not-port1
+  type: function
+  x: 690
+  y: 130
+  config:
+    name: output 1
+    code:
+      $file: days/days-a-saturday-is-not-port1.py
+  wires:
+  - - days-a-saturday-is-not-check
+- id: days-a-saturday-is-not-port2
+  type: function
+  x: 690
+  y: 190
+  config:
+    name: output 2
+    code:
+      $file: days/days-a-saturday-is-not-port2.py
+  wires:
+  - - days-a-saturday-is-not-check
+- id: days-a-saturday-is-not-node
+  type: day-kind
+  x: 460
+  y: 160
+  config:
+    name: A Saturday is not
+  wires:
+  - - days-a-saturday-is-not-port1
+  - - days-a-saturday-is-not-port2
+- id: days-a-saturday-is-not-msgs
+  type: function
+  x: 230
+  y: 160
+  config:
+    name: messages
+    code:
+      $file: days/days-a-saturday-is-not-msgs.py
+  wires:
+  - - days-a-saturday-is-not-node
+- id: days-a-saturday-is-not-in
+  type: inject
+  x: 0
+  y: 160
+  config:
+    name: A Saturday is not
+    once: true
+    payload: '"go"'
+  wires:
+  - - days-a-saturday-is-not-msgs
+- id: days-christmas-is-a-holiday-check
+  type: function
+  x: 920
+  y: 320
+  config:
+    name: 'check: Christmas is a holiday'
+    code:
+      $file: days/days-christmas-is-a-holiday-check.py
+  wires:
+  - - days-christmas-is-a-holiday-light
+    - days-report
+- id: days-christmas-is-a-holiday-light
+  type: ui-light
+  x: 1150
+  y: 320
+  config:
+    name: Christmas is a holiday
+    group: Tests
+    label: Days · Christmas is a holiday
+    property: ok
+  wires: []
+- id: days-christmas-is-a-holiday-port1
+  type: function
+  x: 690
+  y: 290
+  config:
+    name: output 1
+    code:
+      $file: days/days-christmas-is-a-holiday-port1.py
+  wires:
+  - - days-christmas-is-a-holiday-check
+- id: days-christmas-is-a-holiday-port2
+  type: function
+  x: 690
+  y: 350
+  config:
+    name: output 2
+    code:
+      $file: days/days-christmas-is-a-holiday-port2.py
+  wires:
+  - - days-christmas-is-a-holiday-check
+- id: days-christmas-is-a-holiday-node
+  type: day-kind
+  x: 460
+  y: 320
+  config:
+    name: Christmas is a holiday
+    pass_on: holiday
+  wires:
+  - - days-christmas-is-a-holiday-port1
+  - - days-christmas-is-a-holiday-port2
+- id: days-christmas-is-a-holiday-msgs
+  type: function
+  x: 230
+  y: 320
+  config:
+    name: messages
+    code:
+      $file: days/days-christmas-is-a-holiday-msgs.py
+  wires:
+  - - days-christmas-is-a-holiday-node
+- id: days-christmas-is-a-holiday-in
+  type: inject
+  x: 0
+  y: 320
+  config:
+    name: Christmas is a holiday
+    once: true
+    payload: '"go"'
+  wires:
+  - - days-christmas-is-a-holiday-msgs
+- id: days-a-day-off-is-weekend-or-holiday-check
+  type: function
+  x: 920
+  y: 480
+  config:
+    name: 'check: A day off is weekend or holiday'
+    code:
+      $file: days/days-a-day-off-is-weekend-or-holiday-check.py
+  wires:
+  - - days-a-day-off-is-weekend-or-holiday-light
+    - days-report
+- id: days-a-day-off-is-weekend-or-holiday-light
+  type: ui-light
+  x: 1150
+  y: 480
+  config:
+    name: A day off is weekend or holiday
+    group: Tests
+    label: Days · A day off is weekend or holiday
+    property: ok
+  wires: []
+- id: days-a-day-off-is-weekend-or-holiday-port1
+  type: function
+  x: 690
+  y: 450
+  config:
+    name: output 1
+    code:
+      $file: days/days-a-day-off-is-weekend-or-holiday-port1.py
+  wires:
+  - - days-a-day-off-is-weekend-or-holiday-check
+- id: days-a-day-off-is-weekend-or-holiday-port2
+  type: function
+  x: 690
+  y: 510
+  config:
+    name: output 2
+    code:
+      $file: days/days-a-day-off-is-weekend-or-holiday-port2.py
+  wires:
+  - - days-a-day-off-is-weekend-or-holiday-check
+- id: days-a-day-off-is-weekend-or-holiday-node
+  type: day-kind
+  x: 460
+  y: 480
+  config:
+    name: A day off is weekend or holiday
+    pass_on: day off
+  wires:
+  - - days-a-day-off-is-weekend-or-holiday-port1
+  - - days-a-day-off-is-weekend-or-holiday-port2
+- id: days-a-day-off-is-weekend-or-holiday-msgs
+  type: function
+  x: 230
+  y: 480
+  config:
+    name: messages
+    code:
+      $file: days/days-a-day-off-is-weekend-or-holiday-msgs.py
+  wires:
+  - - days-a-day-off-is-weekend-or-holiday-node
+- id: days-a-day-off-is-weekend-or-holiday-in
+  type: inject
+  x: 0
+  y: 480
+  config:
+    name: A day off is weekend or holiday
+    once: true
+    payload: '"go"'
+  wires:
+  - - days-a-day-off-is-weekend-or-holiday-msgs
+- id: days-a-region-s-own-holiday-check
+  type: function
+  x: 920
+  y: 640
+  config:
+    name: 'check: A region''s own holiday'
+    code:
+      $file: days/days-a-region-s-own-holiday-check.py
+  wires:
+  - - days-a-region-s-own-holiday-light
+    - days-report
+- id: days-a-region-s-own-holiday-light
+  type: ui-light
+  x: 1150
+  y: 640
+  config:
+    name: A region's own holiday
+    group: Tests
+    label: Days · A region's own holiday
+    property: ok
+  wires: []
+- id: days-a-region-s-own-holiday-port1
+  type: function
+  x: 690
+  y: 610
+  config:
+    name: output 1
+    code:
+      $file: days/days-a-region-s-own-holiday-port1.py
+  wires:
+  - - days-a-region-s-own-holiday-check
+- id: days-a-region-s-own-holiday-port2
+  type: function
+  x: 690
+  y: 670
+  config:
+    name: output 2
+    code:
+      $file: days/days-a-region-s-own-holiday-port2.py
+  wires:
+  - - days-a-region-s-own-holiday-check
+- id: days-a-region-s-own-holiday-node
+  type: day-kind
+  x: 460
+  y: 640
+  config:
+    name: A region's own holiday
+    region: '57'
+  wires:
+  - - days-a-region-s-own-holiday-port1
+  - - days-a-region-s-own-holiday-port2
+- id: days-a-region-s-own-holiday-msgs
+  type: function
+  x: 230
+  y: 640
+  config:
+    name: messages
+    code:
+      $file: days/days-a-region-s-own-holiday-msgs.py
+  wires:
+  - - days-a-region-s-own-holiday-node
+- id: days-a-region-s-own-holiday-in
+  type: inject
+  x: 0
+  y: 640
+  config:
+    name: A region's own holiday
+    once: true
+    payload: '"go"'
+  wires:
+  - - days-a-region-s-own-holiday-msgs
+- id: days-names-in-french-check
+  type: function
+  x: 920
+  y: 800
+  config:
+    name: 'check: Names in French'
+    code:
+      $file: days/days-names-in-french-check.py
+  wires:
+  - - days-names-in-french-light
+    - days-report
+- id: days-names-in-french-light
+  type: ui-light
+  x: 1150
+  y: 800
+  config:
+    name: Names in French
+    group: Tests
+    label: Days · Names in French
+    property: ok
+  wires: []
+- id: days-names-in-french-port1
+  type: function
+  x: 690
+  y: 770
+  config:
+    name: output 1
+    code:
+      $file: days/days-names-in-french-port1.py
+  wires:
+  - - days-names-in-french-check
+- id: days-names-in-french-port2
+  type: function
+  x: 690
+  y: 830
+  config:
+    name: output 2
+    code:
+      $file: days/days-names-in-french-port2.py
+  wires:
+  - - days-names-in-french-check
+- id: days-names-in-french-node
+  type: day-kind
+  x: 460
+  y: 800
+  config:
+    name: Names in French
+    language: fr
+  wires:
+  - - days-names-in-french-port1
+  - - days-names-in-french-port2
+- id: days-names-in-french-msgs
+  type: function
+  x: 230
+  y: 800
+  config:
+    name: messages
+    code:
+      $file: days/days-names-in-french-msgs.py
+  wires:
+  - - days-names-in-french-node
+- id: days-names-in-french-in
+  type: inject
+  x: 0
+  y: 800
+  config:
+    name: Names in French
+    once: true
+    payload: '"go"'
+  wires:
+  - - days-names-in-french-msgs

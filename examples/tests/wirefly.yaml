@@ -1,0 +1,6 @@
+name: sun-calendar-tests
+flows:
+- summary
+- sun
+- days
+- errors

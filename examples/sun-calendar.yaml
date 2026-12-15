@@ -1,0 +1,83 @@
+id: sun-calendar
+label: Sun & calendar
+nodes:
+# ---- The place, once for every node of this tab: set LATITUDE and LONGITUDE, then deploy
+- id: sc-place
+  type: env
+  x: 0
+  y: -200
+  config:
+    name: the place
+    scope: page
+    vars:
+    - name: LATITUDE
+      value: '48.8566'
+      secret: false
+    - name: LONGITUDE
+      value: '2.3522'
+      secret: false
+  wires: []
+
+# ---- 1. A quarter of an hour before sunset: the outside lights (a debug here; an MQTT out in real life)
+- id: sc-sunset
+  type: sun-events
+  x: 0
+  y: -60
+  config:
+    name: 15 min before sunset
+    latitude: ${LATITUDE}
+    longitude: ${LONGITUDE}
+    sunrise: false
+    sunset: true
+    offset: -15
+  wires: [[sc-log]]
+
+# ---- 2. At 7:00, but only on workdays (no weekend, no public holiday in France)
+- id: sc-morning
+  type: inject
+  x: 0
+  y: 60
+  config:
+    name: every day at 7:00
+    repeat: cron
+    cron: 0 7 * * *
+  wires: [[sc-workday]]
+- id: sc-workday
+  type: day-kind
+  x: 240
+  y: 60
+  config:
+    name: workday?
+    country: FR
+    pass_on: workday
+  wires: [[sc-log], []]
+
+# ---- 3. Every 10 minutes: day or night, and where the sun is (msg.sun)
+- id: sc-tick
+  type: inject
+  x: 0
+  y: 180
+  config:
+    name: every 10 min
+    repeat: interval
+    interval: 600
+    once: true
+  wires: [[sc-state]]
+- id: sc-state
+  type: sun-state
+  x: 240
+  y: 180
+  config:
+    name: day or night?
+    latitude: ${LATITUDE}
+    longitude: ${LONGITUDE}
+  wires: [[sc-log], [sc-log]]
+
+- id: sc-log
+  type: debug
+  x: 520
+  y: 60
+  config:
+    name: Sun & calendar
+    output: msg
+  wires: []

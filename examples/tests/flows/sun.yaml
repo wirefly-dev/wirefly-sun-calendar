@@ -1,0 +1,453 @@
+id: sun
+label: Sun
+nodes:
+- id: sun-about
+  type: comment
+  x: 0
+  y: -90
+  config:
+    name: Sun
+    text: Day or night, where the sun is, and the day's events, at a given moment in Paris and up north.
+  wires: []
+- id: sun-report
+  type: link-out
+  x: 1380
+  y: -90
+  config:
+    name: to the summary
+    channel: sun-calendar-tests-results
+  wires: []
+- id: sun-noon-in-december-is-day-check
+  type: function
+  x: 920
+  y: 0
+  config:
+    name: 'check: Noon in December is day'
+    code:
+      $file: sun/sun-noon-in-december-is-day-check.py
+  wires:
+  - - sun-noon-in-december-is-day-light
+    - sun-report
+- id: sun-noon-in-december-is-day-light
+  type: ui-light
+  x: 1150
+  y: 0
+  config:
+    name: Noon in December is day
+    group: Tests
+    label: Sun · Noon in December is day
+    property: ok
+  wires: []
+- id: sun-noon-in-december-is-day-port1
+  type: function
+  x: 690
+  y: -30
+  config:
+    name: output 1
+    code:
+      $file: sun/sun-noon-in-december-is-day-port1.py
+  wires:
+  - - sun-noon-in-december-is-day-check
+- id: sun-noon-in-december-is-day-port2
+  type: function
+  x: 690
+  y: 30
+  config:
+    name: output 2
+    code:
+      $file: sun/sun-noon-in-december-is-day-port2.py
+  wires:
+  - - sun-noon-in-december-is-day-check
+- id: sun-noon-in-december-is-day-node
+  type: sun-state
+  x: 460
+  y: 0
+  config:
+    name: Noon in December is day
+    latitude: '48.8566'
+    longitude: '2.3522'
+  wires:
+  - - sun-noon-in-december-is-day-port1
+  - - sun-noon-in-december-is-day-port2
+- id: sun-noon-in-december-is-day-msgs
+  type: function
+  x: 230
+  y: 0
+  config:
+    name: messages
+    code:
+      $file: sun/sun-noon-in-december-is-day-msgs.py
+  wires:
+  - - sun-noon-in-december-is-day-node
+- id: sun-noon-in-december-is-day-in
+  type: inject
+  x: 0
+  y: 0
+  config:
+    name: Noon in December is day
+    once: true
+    payload: '"go"'
+  wires:
+  - - sun-noon-in-december-is-day-msgs
+- id: sun-before-sunrise-is-night-check
+  type: function
+  x: 920
+  y: 160
+  config:
+    name: 'check: Before sunrise is night'
+    code:
+      $file: sun/sun-before-sunrise-is-night-check.py
+  wires:
+  - - sun-before-sunrise-is-night-light
+    - sun-report
+- id: sun-before-sunrise-is-night-light
+  type: ui-light
+  x: 1150
+  y: 160
+  config:
+    name: Before sunrise is night
+    group: Tests
+    label: Sun · Before sunrise is night
+    property: ok
+  wires: []
+- id: sun-before-sunrise-is-night-port1
+  type: function
+  x: 690
+  y: 130
+  config:
+    name: output 1
+    code:
+      $file: sun/sun-before-sunrise-is-night-port1.py
+  wires:
+  - - sun-before-sunrise-is-night-check
+- id: sun-before-sunrise-is-night-port2
+  type: function
+  x: 690
+  y: 190
+  config:
+    name: output 2
+    code:
+      $file: sun/sun-before-sunrise-is-night-port2.py
+  wires:
+  - - sun-before-sunrise-is-night-check
+- id: sun-before-sunrise-is-night-node
+  type: sun-state
+  x: 460
+  y: 160
+  config:
+    name: Before sunrise is night
+    latitude: '48.8566'
+    longitude: '2.3522'
+  wires:
+  - - sun-before-sunrise-is-night-port1
+  - - sun-before-sunrise-is-night-port2
+- id: sun-before-sunrise-is-night-msgs
+  type: function
+  x: 230
+  y: 160
+  config:
+    name: messages
+    code:
+      $file: sun/sun-before-sunrise-is-night-msgs.py
+  wires:
+  - - sun-before-sunrise-is-night-node
+- id: sun-before-sunrise-is-night-in
+  type: inject
+  x: 0
+  y: 160
+  config:
+    name: Before sunrise is night
+    once: true
+    payload: '"go"'
+  wires:
+  - - sun-before-sunrise-is-night-msgs
+- id: sun-dawn-to-dusk-counts-the-twilight-check
+  type: function
+  x: 920
+  y: 320
+  config:
+    name: 'check: Dawn to dusk counts the twilight'
+    code:
+      $file: sun/sun-dawn-to-dusk-counts-the-twilight-check.py
+  wires:
+  - - sun-dawn-to-dusk-counts-the-twilight-light
+    - sun-report
+- id: sun-dawn-to-dusk-counts-the-twilight-light
+  type: ui-light
+  x: 1150
+  y: 320
+  config:
+    name: Dawn to dusk counts the twilight
+    group: Tests
+    label: Sun · Dawn to dusk counts the twilight
+    property: ok
+  wires: []
+- id: sun-dawn-to-dusk-counts-the-twilight-port1
+  type: function
+  x: 690
+  y: 290
+  config:
+    name: output 1
+    code:
+      $file: sun/sun-dawn-to-dusk-counts-the-twilight-port1.py
+  wires:
+  - - sun-dawn-to-dusk-counts-the-twilight-check
+- id: sun-dawn-to-dusk-counts-the-twilight-port2
+  type: function
+  x: 690
+  y: 350
+  config:
+    name: output 2
+    code:
+      $file: sun/sun-dawn-to-dusk-counts-the-twilight-port2.py
+  wires:
+  - - sun-dawn-to-dusk-counts-the-twilight-check
+- id: sun-dawn-to-dusk-counts-the-twilight-node
+  type: sun-state
+  x: 460
+  y: 320
+  config:
+    name: Dawn to dusk counts the twilight
+    latitude: '48.8566'
+    longitude: '2.3522'
+    day_is: dawn to dusk
+  wires:
+  - - sun-dawn-to-dusk-counts-the-twilight-port1
+  - - sun-dawn-to-dusk-counts-the-twilight-port2
+- id: sun-dawn-to-dusk-counts-the-twilight-msgs
+  type: function
+  x: 230
+  y: 320
+  config:
+    name: messages
+    code:
+      $file: sun/sun-dawn-to-dusk-counts-the-twilight-msgs.py
+  wires:
+  - - sun-dawn-to-dusk-counts-the-twilight-node
+- id: sun-dawn-to-dusk-counts-the-twilight-in
+  type: inject
+  x: 0
+  y: 320
+  config:
+    name: Dawn to dusk counts the twilight
+    once: true
+    payload: '"go"'
+  wires:
+  - - sun-dawn-to-dusk-counts-the-twilight-msgs
+- id: sun-an-offset-starts-the-day-later-check
+  type: function
+  x: 920
+  y: 480
+  config:
+    name: 'check: An offset starts the day later'
+    code:
+      $file: sun/sun-an-offset-starts-the-day-later-check.py
+  wires:
+  - - sun-an-offset-starts-the-day-later-light
+    - sun-report
+- id: sun-an-offset-starts-the-day-later-light
+  type: ui-light
+  x: 1150
+  y: 480
+  config:
+    name: An offset starts the day later
+    group: Tests
+    label: Sun · An offset starts the day later
+    property: ok
+  wires: []
+- id: sun-an-offset-starts-the-day-later-port1
+  type: function
+  x: 690
+  y: 450
+  config:
+    name: output 1
+    code:
+      $file: sun/sun-an-offset-starts-the-day-later-port1.py
+  wires:
+  - - sun-an-offset-starts-the-day-later-check
+- id: sun-an-offset-starts-the-day-later-port2
+  type: function
+  x: 690
+  y: 510
+  config:
+    name: output 2
+    code:
+      $file: sun/sun-an-offset-starts-the-day-later-port2.py
+  wires:
+  - - sun-an-offset-starts-the-day-later-check
+- id: sun-an-offset-starts-the-day-later-node
+  type: sun-state
+  x: 460
+  y: 480
+  config:
+    name: An offset starts the day later
+    latitude: '48.8566'
+    longitude: '2.3522'
+    offset: 30
+  wires:
+  - - sun-an-offset-starts-the-day-later-port1
+  - - sun-an-offset-starts-the-day-later-port2
+- id: sun-an-offset-starts-the-day-later-msgs
+  type: function
+  x: 230
+  y: 480
+  config:
+    name: messages
+    code:
+      $file: sun/sun-an-offset-starts-the-day-later-msgs.py
+  wires:
+  - - sun-an-offset-starts-the-day-later-node
+- id: sun-an-offset-starts-the-day-later-in
+  type: inject
+  x: 0
+  y: 480
+  config:
+    name: An offset starts the day later
+    once: true
+    payload: '"go"'
+  wires:
+  - - sun-an-offset-starts-the-day-later-msgs
+- id: sun-where-the-sun-is-check
+  type: function
+  x: 920
+  y: 640
+  config:
+    name: 'check: Where the sun is'
+    code:
+      $file: sun/sun-where-the-sun-is-check.py
+  wires:
+  - - sun-where-the-sun-is-light
+    - sun-report
+- id: sun-where-the-sun-is-light
+  type: ui-light
+  x: 1150
+  y: 640
+  config:
+    name: Where the sun is
+    group: Tests
+    label: Sun · Where the sun is
+    property: ok
+  wires: []
+- id: sun-where-the-sun-is-port1
+  type: function
+  x: 690
+  y: 610
+  config:
+    name: output 1
+    code:
+      $file: sun/sun-where-the-sun-is-port1.py
+  wires:
+  - - sun-where-the-sun-is-check
+- id: sun-where-the-sun-is-port2
+  type: function
+  x: 690
+  y: 670
+  config:
+    name: output 2
+    code:
+      $file: sun/sun-where-the-sun-is-port2.py
+  wires:
+  - - sun-where-the-sun-is-check
+- id: sun-where-the-sun-is-node
+  type: sun-state
+  x: 460
+  y: 640
+  config:
+    name: Where the sun is
+    latitude: '48.8566'
+    longitude: '2.3522'
+  wires:
+  - - sun-where-the-sun-is-port1
+  - - sun-where-the-sun-is-port2
+- id: sun-where-the-sun-is-msgs
+  type: function
+  x: 230
+  y: 640
+  config:
+    name: messages
+    code:
+      $file: sun/sun-where-the-sun-is-msgs.py
+  wires:
+  - - sun-where-the-sun-is-node
+- id: sun-where-the-sun-is-in
+  type: inject
+  x: 0
+  y: 640
+  config:
+    name: Where the sun is
+    once: true
+    payload: '"go"'
+  wires:
+  - - sun-where-the-sun-is-msgs
+- id: sun-polar-day-has-no-sunset-check
+  type: function
+  x: 920
+  y: 800
+  config:
+    name: 'check: Polar day has no sunset'
+    code:
+      $file: sun/sun-polar-day-has-no-sunset-check.py
+  wires:
+  - - sun-polar-day-has-no-sunset-light
+    - sun-report
+- id: sun-polar-day-has-no-sunset-light
+  type: ui-light
+  x: 1150
+  y: 800
+  config:
+    name: Polar day has no sunset
+    group: Tests
+    label: Sun · Polar day has no sunset
+    property: ok
+  wires: []
+- id: sun-polar-day-has-no-sunset-port1
+  type: function
+  x: 690
+  y: 770
+  config:
+    name: output 1
+    code:
+      $file: sun/sun-polar-day-has-no-sunset-port1.py
+  wires:
+  - - sun-polar-day-has-no-sunset-check
+- id: sun-polar-day-has-no-sunset-port2
+  type: function
+  x: 690
+  y: 830
+  config:
+    name: output 2
+    code:
+      $file: sun/sun-polar-day-has-no-sunset-port2.py
+  wires:
+  - - sun-polar-day-has-no-sunset-check
+- id: sun-polar-day-has-no-sunset-node
+  type: sun-state
+  x: 460
+  y: 800
+  config:
+    name: Polar day has no sunset
+    latitude: '78.22'
+    longitude: '15.65'
+  wires:
+  - - sun-polar-day-has-no-sunset-port1
+  - - sun-polar-day-has-no-sunset-port2
+- id: sun-polar-day-has-no-sunset-msgs
+  type: function
+  x: 230
+  y: 800
+  config:
+    name: messages
+    code:
+      $file: sun/sun-polar-day-has-no-sunset-msgs.py
+  wires:
+  - - sun-polar-day-has-no-sunset-node
+- id: sun-polar-day-has-no-sunset-in
+  type: inject
+  x: 0
+  y: 800
+  config:
+    name: Polar day has no sunset
+    once: true
+    payload: '"go"'
+  wires:
+  - - sun-polar-day-has-no-sunset-msgs

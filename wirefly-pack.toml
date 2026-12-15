@@ -1,0 +1,23 @@
+# What Wirefly reads to install this pack: see "Make a pack" in Wirefly's documentation.
+[pack]
+name = "sun-calendar"
+title = "Sun & calendar"
+version = "0.1.0"
+description = "Sunrise, sunset and the sun's position anywhere, without a network; workdays, weekends and public holidays of 200 countries"
+license = "MIT"
+authors = ["X99"]
+homepage = "https://github.com/wirefly-dev/wirefly-sun-calendar"
+wirefly = ">=0.17"
+
+[python]
+package = "wirefly_sun_calendar"
+requires = ["holidays>=0.100,<1"]
+
+[nodes]
+files = ["sun_calendar_nodes.py"]
+
+[examples]
+flows = ["examples/sun-calendar.yaml"]
+
+[tests]
+flows = "examples/tests"

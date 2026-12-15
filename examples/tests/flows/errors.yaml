@@ -1,0 +1,264 @@
+id: errors
+label: Errors
+nodes:
+- id: errors-about
+  type: comment
+  x: 0
+  y: -90
+  config:
+    name: Errors
+    text: A wrong place, time, date or country is an error a Catch node gets, saying what is wrong.
+  wires: []
+- id: errors-report
+  type: link-out
+  x: 1380
+  y: -90
+  config:
+    name: to the summary
+    channel: sun-calendar-tests-results
+  wires: []
+- id: errors-a-latitude-out-of-range-check
+  type: function
+  x: 920
+  y: 0
+  config:
+    name: 'check: A latitude out of range'
+    code:
+      $file: errors/errors-a-latitude-out-of-range-check.py
+  wires:
+  - - errors-a-latitude-out-of-range-light
+    - errors-report
+- id: errors-a-latitude-out-of-range-light
+  type: ui-light
+  x: 1150
+  y: 0
+  config:
+    name: A latitude out of range
+    group: Tests
+    label: Errors · A latitude out of range
+    property: ok
+  wires: []
+- id: errors-a-latitude-out-of-range-node
+  type: sun-state
+  x: 460
+  y: 0
+  config:
+    name: A latitude out of range
+    latitude: '100'
+    longitude: '2'
+  wires:
+  - []
+  - []
+- id: errors-a-latitude-out-of-range-msgs
+  type: function
+  x: 230
+  y: 0
+  config:
+    name: messages
+    code:
+      $file: errors/errors-a-latitude-out-of-range-msgs.py
+  wires:
+  - - errors-a-latitude-out-of-range-node
+- id: errors-a-latitude-out-of-range-in
+  type: inject
+  x: 0
+  y: 0
+  config:
+    name: A latitude out of range
+    once: true
+    payload: '"go"'
+  wires:
+  - - errors-a-latitude-out-of-range-msgs
+- id: errors-a-latitude-out-of-range-error
+  type: catch
+  x: 690
+  y: 60
+  config:
+    scope: selected nodes
+    nodes:
+    - errors-a-latitude-out-of-range-node
+  wires:
+  - - errors-a-latitude-out-of-range-check
+- id: errors-not-a-time-check
+  type: function
+  x: 920
+  y: 160
+  config:
+    name: 'check: Not a time'
+    code:
+      $file: errors/errors-not-a-time-check.py
+  wires:
+  - - errors-not-a-time-light
+    - errors-report
+- id: errors-not-a-time-light
+  type: ui-light
+  x: 1150
+  y: 160
+  config:
+    name: Not a time
+    group: Tests
+    label: Errors · Not a time
+    property: ok
+  wires: []
+- id: errors-not-a-time-node
+  type: sun-state
+  x: 460
+  y: 160
+  config:
+    name: Not a time
+    latitude: '48.8566'
+    longitude: '2.3522'
+  wires:
+  - []
+  - []
+- id: errors-not-a-time-msgs
+  type: function
+  x: 230
+  y: 160
+  config:
+    name: messages
+    code:
+      $file: errors/errors-not-a-time-msgs.py
+  wires:
+  - - errors-not-a-time-node
+- id: errors-not-a-time-in
+  type: inject
+  x: 0
+  y: 160
+  config:
+    name: Not a time
+    once: true
+    payload: '"go"'
+  wires:
+  - - errors-not-a-time-msgs
+- id: errors-not-a-time-error
+  type: catch
+  x: 690
+  y: 220
+  config:
+    scope: selected nodes
+    nodes:
+    - errors-not-a-time-node
+  wires:
+  - - errors-not-a-time-check
+- id: errors-an-unknown-country-check
+  type: function
+  x: 920
+  y: 320
+  config:
+    name: 'check: An unknown country'
+    code:
+      $file: errors/errors-an-unknown-country-check.py
+  wires:
+  - - errors-an-unknown-country-light
+    - errors-report
+- id: errors-an-unknown-country-light
+  type: ui-light
+  x: 1150
+  y: 320
+  config:
+    name: An unknown country
+    group: Tests
+    label: Errors · An unknown country
+    property: ok
+  wires: []
+- id: errors-an-unknown-country-node
+  type: day-kind
+  x: 460
+  y: 320
+  config:
+    name: An unknown country
+    country: XX
+  wires:
+  - []
+  - []
+- id: errors-an-unknown-country-msgs
+  type: function
+  x: 230
+  y: 320
+  config:
+    name: messages
+    code:
+      $file: errors/errors-an-unknown-country-msgs.py
+  wires:
+  - - errors-an-unknown-country-node
+- id: errors-an-unknown-country-in
+  type: inject
+  x: 0
+  y: 320
+  config:
+    name: An unknown country
+    once: true
+    payload: '"go"'
+  wires:
+  - - errors-an-unknown-country-msgs
+- id: errors-an-unknown-country-error
+  type: catch
+  x: 690
+  y: 380
+  config:
+    scope: selected nodes
+    nodes:
+    - errors-an-unknown-country-node
+  wires:
+  - - errors-an-unknown-country-check
+- id: errors-not-a-date-check
+  type: function
+  x: 920
+  y: 480
+  config:
+    name: 'check: Not a date'
+    code:
+      $file: errors/errors-not-a-date-check.py
+  wires:
+  - - errors-not-a-date-light
+    - errors-report
+- id: errors-not-a-date-light
+  type: ui-light
+  x: 1150
+  y: 480
+  config:
+    name: Not a date
+    group: Tests
+    label: Errors · Not a date
+    property: ok
+  wires: []
+- id: errors-not-a-date-node
+  type: day-kind
+  x: 460
+  y: 480
+  config:
+    name: Not a date
+  wires:
+  - []
+  - []
+- id: errors-not-a-date-msgs
+  type: function
+  x: 230
+  y: 480
+  config:
+    name: messages
+    code:
+      $file: errors/errors-not-a-date-msgs.py
+  wires:
+  - - errors-not-a-date-node
+- id: errors-not-a-date-in
+  type: inject
+  x: 0
+  y: 480
+  config:
+    name: Not a date
+    once: true
+    payload: '"go"'
+  wires:
+  - - errors-not-a-date-msgs
+- id: errors-not-a-date-error
+  type: catch
+  x: 690
+  y: 540
+  config:
+    scope: selected nodes
+    nodes:
+    - errors-not-a-date-node
+  wires:
+  - - errors-not-a-date-check
