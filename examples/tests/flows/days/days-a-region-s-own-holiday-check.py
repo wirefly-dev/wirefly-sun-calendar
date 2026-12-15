@@ -5,7 +5,7 @@ SETTLE = 0.5  # seconds to wait after the first message, for the ones that follo
 
 
 def verdict(msgs):
-    return [m['day']['holiday'] for m in msgs] == ['Good Friday', "Saint Stephen's Day"], [m['day'] for m in msgs]
+    return [m['day']['holiday'] for m in msgs] == ['Vendredi saint', 'Saint-Étienne'], [m['day'] for m in msgs]
 
 
 async def decide(send):

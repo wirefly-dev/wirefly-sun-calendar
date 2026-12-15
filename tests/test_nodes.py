@@ -306,9 +306,9 @@ async def kind(config=None, **msg):
     [
         ("2026-12-15", False, None, True),  # a Tuesday
         ("2026-12-19", True, None, False),  # a Saturday
-        ("2026-12-25", False, "Christmas Day", False),  # a Friday
-        ("2026-11-01", True, "All Saints' Day", False),  # a Sunday
-        ("2026-07-14", False, "National Day", False),
+        ("2026-12-25", False, "Noël", False),  # a Friday
+        ("2026-11-01", True, "Toussaint", False),  # a Sunday
+        ("2026-07-14", False, "Fête nationale", False),
     ],
 )
 async def test_the_day(day, weekend, holiday, workday) -> None:
@@ -338,9 +338,10 @@ async def test_pass_on(pass_on, day, port) -> None:
 
 async def test_regions_countries_and_languages() -> None:
     assert (await kind(date="2026-12-26"))[2]["day"]["holiday"] is None
-    assert (await kind({"region": "57"}, date="2026-12-26"))[2]["day"]["holiday"] == "Saint Stephen's Day"
-    assert (await kind({"language": "fr"}, date="2026-05-01"))[2]["day"]["holiday"] == "Fête du Travail"
-    assert (await kind({"country": " de "}, date="2026-10-03"))[2]["day"]["holiday"] == "German Unity Day"
+    assert (await kind({"region": "57"}, date="2026-12-26"))[2]["day"]["holiday"] == "Saint-Étienne"
+    assert (await kind({"language": "en_US"}, date="2026-05-01"))[2]["day"]["holiday"] == "Labor Day"
+    assert (await kind(date="2026-05-01"))[2]["day"]["holiday"] == "Fête du Travail"  # whatever LANG says
+    assert (await kind({"country": " de "}, date="2026-10-03"))[2]["day"]["holiday"] == "Tag der Deutschen Einheit"
     assert (await kind({"country": "US"}, date="2026-07-04"))[2]["day"]["weekend"] is True
 
 
@@ -355,7 +356,7 @@ async def test_the_status_says_today(clock) -> None:
     clock(datetime(2026, 12, 25, 9, 0, tzinfo=TZ))
     h = NodeHarness(DayKind, {})
     await h.start()
-    assert h.status == {"color": "blue", "text": "holiday: Christmas Day"}
+    assert h.status == {"color": "blue", "text": "holiday: Noël"}
     clock(datetime(2026, 12, 19, 9, 0, tzinfo=TZ))
     h = NodeHarness(DayKind, {})
     await h.start()

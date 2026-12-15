@@ -35,8 +35,8 @@ Dawn and dusk are the civil twilight: the sun 6° below the horizon. Some events
 those days are skipped: there is no sunrise in a polar night, and no dusk in June in Stockholm.
 
 **Day kind** takes a **Country** (ISO code, `FR` by default) and an optional **Region** with its own holidays:
-`57` for Moselle (Good Friday and Saint Stephen's Day), `BY` for Bavaria, `CA` for California… The **Language**
-of the holidays' names is optional too (`fr` gives *Fête du Travail*). The weekend is the country's own.
+`57` for Moselle (Good Friday and Saint Stephen's Day), `BY` for Bavaria, `CA` for California… The holidays' names are in the country's
+language (*Noël* in France), whatever the server's; **Language** asks for another one (`en_US`). The weekend is the country's own.
 
 A wrong place, time, date or country is the node's error, for a Catch node. The status says what is wrong.
 

@@ -1,11 +1,11 @@
 import asyncio
 
-LABEL = 'Days · Names in French'
+LABEL = 'Days · Names in English'
 SETTLE = 0.5  # seconds to wait after the first message, for the ones that follow
 
 
 def verdict(msgs):
-    return msgs[0]['day']['holiday'] == 'Fête du Travail', msgs[0]['day']
+    return msgs[0]['day']['holiday'] == 'Labor Day', msgs[0]['day']
 
 
 async def decide(send):

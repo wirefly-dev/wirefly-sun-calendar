@@ -370,74 +370,74 @@ nodes:
     payload: '"go"'
   wires:
   - - days-a-region-s-own-holiday-msgs
-- id: days-names-in-french-check
+- id: days-names-in-english-check
   type: function
   x: 920
   y: 800
   config:
-    name: 'check: Names in French'
+    name: 'check: Names in English'
     code:
-      $file: days/days-names-in-french-check.py
+      $file: days/days-names-in-english-check.py
   wires:
-  - - days-names-in-french-light
+  - - days-names-in-english-light
     - days-report
-- id: days-names-in-french-light
+- id: days-names-in-english-light
   type: ui-light
   x: 1150
   y: 800
   config:
-    name: Names in French
+    name: Names in English
     group: Tests
-    label: Days · Names in French
+    label: Days · Names in English
     property: ok
   wires: []
-- id: days-names-in-french-port1
+- id: days-names-in-english-port1
   type: function
   x: 690
   y: 770
   config:
     name: output 1
     code:
-      $file: days/days-names-in-french-port1.py
+      $file: days/days-names-in-english-port1.py
   wires:
-  - - days-names-in-french-check
-- id: days-names-in-french-port2
+  - - days-names-in-english-check
+- id: days-names-in-english-port2
   type: function
   x: 690
   y: 830
   config:
     name: output 2
     code:
-      $file: days/days-names-in-french-port2.py
+      $file: days/days-names-in-english-port2.py
   wires:
-  - - days-names-in-french-check
-- id: days-names-in-french-node
+  - - days-names-in-english-check
+- id: days-names-in-english-node
   type: day-kind
   x: 460
   y: 800
   config:
-    name: Names in French
-    language: fr
+    name: Names in English
+    language: en_US
   wires:
-  - - days-names-in-french-port1
-  - - days-names-in-french-port2
-- id: days-names-in-french-msgs
+  - - days-names-in-english-port1
+  - - days-names-in-english-port2
+- id: days-names-in-english-msgs
   type: function
   x: 230
   y: 800
   config:
     name: messages
     code:
-      $file: days/days-names-in-french-msgs.py
+      $file: days/days-names-in-english-msgs.py
   wires:
-  - - days-names-in-french-node
-- id: days-names-in-french-in
+  - - days-names-in-english-node
+- id: days-names-in-english-in
   type: inject
   x: 0
   y: 800
   config:
-    name: Names in French
+    name: Names in English
     once: true
     payload: '"go"'
   wires:
-  - - days-names-in-french-msgs
+  - - days-names-in-english-msgs

@@ -253,13 +253,14 @@ class DayKind(Node):
     - **Region** — a part of the country with its own holidays, as the holidays library names it: `57`
       (Moselle, for France: Good Friday and Saint Stephen's Day), `BY` (Bavaria), `CA` (California)…
       Empty (default): the whole country.
-    - **Language** — of the holidays' names: `fr`, `en_US`… Empty: the country's own.
+    - **Language** — of the holidays' names: `en_US`, `fr`… Empty (default): the country's own, whatever
+      the server's (`Noël` in France).
     - **Pass on** — `workday` (default), `weekend`, `holiday`, or `day off` (weekend or holiday).
 
     ### Details
     - The weekend is the country's (Saturday and Sunday in most; Friday and Saturday in some).
     - Holidays come from the Python library holidays, installed with the pack: no network.
-    - Status: today's kind, `workday` or `holiday: Christmas Day`; red with a country or region it
+    - Status: today's kind, `workday` or `holiday: Noël`; red with a country or region it
       does not know.
     """
 
@@ -287,9 +288,12 @@ class DayKind(Node):
             if country not in holidays.list_supported_countries():
                 raise ValueError(f"country {c.country!r} is not known (an ISO code: FR, DE, US…)")
             try:
-                self._calendar = holidays.country_holidays(country, subdiv=region, language=c.language.strip() or None)
+                cal = holidays.country_holidays(country, subdiv=region)
             except NotImplementedError:
                 raise ValueError(f"region {c.region!r} is not known for {country}") from None
+            # the library's own default follows the machine's locale: the country's language, whatever the server
+            language = c.language.strip() or cal.default_language
+            self._calendar = holidays.country_holidays(country, subdiv=region, language=language)
         return self._calendar
 
     def describe_day(self, day: date) -> dict[str, Any]:
