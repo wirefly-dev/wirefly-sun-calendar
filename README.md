@@ -19,26 +19,68 @@ local clone works too). Then **Preview**.
 Wirefly reads `wirefly-pack.toml` and shows every check it made: the Wirefly version it needs (0.17 or later), the
 node file, and the Python package it installs (holidays). The nodes appear in the palette's **Time** category.
 
-## Use
+## Nodes
 
-Give the place once for every node of a tab. Add an **Env** node (scope *This page*) with `LATITUDE` and
-`LONGITUDE` in degrees, north and east positive (`48.8566`, `2.3522`). Then write `${LATITUDE}` and
-`${LONGITUDE}` in the sun nodes.
+The sun nodes need the place: a latitude and a longitude in degrees, north and east positive (`48.8566`,
+`2.3522`). To give it once for every node of a tab, add an **Env** node (scope *This page*) with `LATITUDE` and
+`LONGITUDE`, then write `${LATITUDE}` and `${LONGITUDE}` in the nodes.
 
-| Node | In | Out |
-| --- | --- | --- |
-| Sun events | nothing: it sends by itself | at each event chosen (dawn, sunrise, noon, sunset, dusk), with an offset in minutes: `payload` the event, `time`, `sun` `{elevation, azimuth}` |
-| Sun state | any message; `msg.time` for another moment | output 1 by day, 2 by night; `msg.sun`: `day`, `elevation`, `azimuth`, and the day's `dawn` … `dusk` |
-| Day kind | any message; `msg.date` (`YYYY-MM-DD`) for another day | output 1 when the day is what **Pass on** asks (workday, weekend, holiday, day off), 2 otherwise; `msg.day`: `weekday`, `weekend`, `holiday` (its name), `workday` |
+A wrong place, time, date or country is the node's error, for a Catch node, and its status says what is wrong.
 
-Dawn and dusk are the civil twilight: the sun 6° below the horizon. Some events do not happen on some days, and
-those days are skipped: there is no sunrise in a polar night, and no dusk in June in Stockholm.
+### Sun events
 
-**Day kind** takes a **Country** (ISO code, `FR` by default) and an optional **Region** with its own holidays:
-`57` for Moselle (Good Friday and Saint Stephen's Day), `BY` for Bavaria, `CA` for California… The holidays' names are in the country's
-language (*Noël* in France), whatever the server's; **Language** asks for another one (`en_US`). The weekend is the country's own.
+![Sun events: a message 15 minutes before sunset, and its settings](docs/nodes/sun-events.png)
 
-A wrong place, time, date or country is the node's error, for a Catch node. The status says what is wrong.
+Sends a message by itself at the moments of the day you tick: **Dawn**, **Sunrise**, **Noon** (the sun at its
+highest), **Sunset**, **Dusk**. **Offset** moves them all by up to 12 hours, in minutes: `-15` sends 15 minutes
+before, `30` half an hour after. The status shows the next one.
+
+It has no input. Each message carries:
+
+- `payload` and `topic`: the event (`sunset`);
+- `time`: when it happens (ISO, with the offset);
+- `sun`: the sun's `elevation` and `azimuth` at that moment, in degrees.
+
+Dawn and dusk are the civil twilight: the sun 6° below the horizon. An event that does not happen on a day is
+skipped that day: there is no sunrise in a polar night, and no dusk in June in Stockholm.
+
+### Sun state
+
+![Sun state: day or night every 10 minutes](docs/nodes/sun-state.png)
+
+Tells, for each message it gets, whether it is day or night: output 1 by day, output 2 by night. **Day is**
+chooses what counts as day: from sunrise to sunset, or from dawn to dusk (the twilight included). **Offset (min)**
+shortens the day at both ends: `30` starts it 30 minutes after sunrise and ends it 30 minutes before sunset.
+
+It looks at the current time, or at `msg.time` (ISO text, or milliseconds) to ask about another moment. It adds
+`msg.sun`:
+
+- `day`: true or false;
+- `elevation` (above the horizon) and `azimuth` (from the north, clockwise: 90 east, 180 south), in degrees;
+- the day's `dawn`, `sunrise`, `noon`, `sunset` and `dusk`.
+
+The status shows the answer, the sun's elevation and today's sunset.
+
+### Day kind
+
+![Day kind: a 7:00 message that goes on only on workdays](docs/nodes/day-kind.png)
+
+Sorts messages by the kind of day: output 1 when the day is what **Pass on** asks, output 2 otherwise. **Pass
+on** is one of:
+
+- *workday*: neither the weekend nor a public holiday;
+- *weekend*: the country's own weekend;
+- *holiday*: a public holiday;
+- *day off*: the weekend or a holiday.
+
+**Country** is an ISO code (`FR` by default), about 200 of them. **Region** adds a region's own holidays: `57`
+for Moselle (Good Friday and Saint Stephen's Day), `BY` for Bavaria, `CA` for California… The holidays' names
+are in the country's language (*Noël* in France), whatever the server's; **Language** asks for another one
+(`en_US`).
+
+It looks at today, or at `msg.date` (`YYYY-MM-DD`) to ask about another day. It adds `msg.day`: `weekday`,
+`weekend`, `holiday` (its name, or nothing) and `workday`. The status shows the kind of day, and the holiday's
+name.
 
 ## Example flows
 
